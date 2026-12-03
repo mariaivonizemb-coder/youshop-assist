@@ -1,0 +1,497 @@
+{
+  "name": "YouShop Assist - Community Template",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Olá! 👋 Bem-vinda ao YouShop Assist!\n\nPara começar, informe seu ID de creator (ex.: C003 ou C004) para que eu possa consultar seus dados e oferecer um atendimento personalizado.",
+        "options": {
+          "allowedOrigins": "*",
+          "allowFileUploads": false,
+          "inputPlaceholder": "Digite sua dúvida ou peça uma análise dos seus resultados...",
+          "loadPreviousSession": "memory",
+          "showWelcomeScreen": false,
+          "subtitle": "Seu assistente de desempenho e vendas",
+          "title": "YouShop Assist",
+          "customCss": ":root {\n  /* Colors */\n  --chat--color--primary: #e74266;\n  --chat--color--primary-shade-50: #db4061;\n  --chat--color--primary--shade-100: #cf3c5c;\n  --chat--color--secondary: #20b69e;\n  --chat--color-secondary-shade-50: #1ca08a;\n  --chat--color-white: #fff;\n  --chat--color-light: #f2f4f8;\n  --chat--color-light-shade-50: #e6e9f1;\n  --chat--color-light-shade-100: #c2c5cc;\n  --chat--color-medium: #d2d4d9;\n  --chat--color-dark: #101330;\n  --chat--color-disabled: #d2d4d9;\n  --chat--color-typing: #404040;\n\n  /* Base Layout */\n  --chat--spacing: 1rem;\n  --chat--border-radius: 0.25rem;\n  --chat--transition-duration: 0.15s;\n  --chat--font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;\n\n  /* Window Dimensions */\n  --chat--window--width: 400px;\n  --chat--window--height: 600px;\n  --chat--window--bottom: var(--chat--spacing);\n  --chat--window--right: var(--chat--spacing);\n  --chat--window--z-index: 9999;\n  --chat--window--border: 1px solid var(--chat--color-light-shade-50);\n  --chat--window--border-radius: var(--chat--border-radius);\n  --chat--window--margin-bottom: var(--chat--spacing);\n\n  /* Header Styles */\n  --chat--header-height: auto;\n  --chat--header--padding: var(--chat--spacing);\n  --chat--header--background: var(--chat--color-dark);\n  --chat--header--color: var(--chat--color-light);\n  --chat--header--border-top: none;\n  --chat--header--border-bottom: none;\n  --chat--header--border-left: none;\n  --chat--header--border-right: none;\n  --chat--heading--font-size: 2em;\n  --chat--subtitle--font-size: inherit;\n  --chat--subtitle--line-height: 1.8;\n\n  /* Message Styles */\n  --chat--message--font-size: 1rem;\n  --chat--message--padding: var(--chat--spacing);\n  --chat--message--border-radius: var(--chat--border-radius);\n  --chat--message-line-height: 1.5;\n  --chat--message--margin-bottom: calc(var(--chat--spacing) * 1);\n  --chat--message--bot--background: var(--chat--color-white);\n  --chat--message--bot--color: var(--chat--color-dark);\n  --chat--message--bot--border: none;\n  --chat--message--user--background: var(--chat--color--secondary);\n  --chat--message--user--color: var(--chat--color-white);\n  --chat--message--user--border: none;\n  --chat--message--pre--background: rgba(0, 0, 0, 0.05);\n  --chat--messages-list--padding: var(--chat--spacing);\n\n  /* Toggle Button */\n  --chat--toggle--size: 64px;\n  --chat--toggle--width: var(--chat--toggle--size);\n  --chat--toggle--height: var(--chat--toggle--size);\n  --chat--toggle--border-radius: 50%;\n  --chat--toggle--background: var(--chat--color--primary);\n  --chat--toggle--hover--background: var(--chat--color--primary-shade-50);\n  --chat--toggle--active--background: var(--chat--color--primary--shade-100);\n  --chat--toggle--color: var(--chat--color-white);\n\n  /* Input Area */\n  --chat--textarea--height: 50px;\n  --chat--textarea--max-height: 30rem;\n  --chat--input--font-size: inherit;\n  --chat--input--border: 0;\n  --chat--input--border-radius: 0;\n  --chat--input--padding: 0.8rem;\n  --chat--input--background: var(--chat--color-white);\n  --chat--input--text-color: initial;\n  --chat--input--line-height: 1.5;\n  --chat--input--placeholder--font-size: var(--chat--input--font-size);\n  --chat--input--border-active: 0;\n  --chat--input--left--panel--width: 2rem;\n\n  /* Button Styles */\n  --chat--button--padding: calc(var(--chat--spacing) * 5 / 8) var(--chat--spacing);\n  --chat--button--border-radius: var(--chat--border-radius);\n  --chat--button--font-size: 1rem;\n  --chat--button--line-height: 1;\n  --chat--button--color--primary: var(--chat--color-light);\n  --chat--button--background--primary: var(--chat--color--secondary);\n  --chat--button--border--primary: none;\n  --chat--button--color--primary--hover: var(--chat--color-light);\n  --chat--button--background--primary--hover: var(--chat--color-secondary-shade-50);\n  --chat--button--border--primary--hover: none;\n  --chat--button--color--primary--disabled: var(--chat--color-light);\n  --chat--button--background--primary--disabled: #81bbb1;\n  --chat--button--border--primary--disabled: none;\n  --chat--button--color--secondary: var(--chat--color-light);\n  --chat--button--background--secondary: hsl(0, 0%, 58%);\n  --chat--button--border--secondary: none;\n  --chat--button--color--secondary--hover: var(--chat--color-light);\n  --chat--button--background--secondary--hover: hsl(0, 0%, 51%);\n  --chat--button--border--secondary--hover: none;\n  --chat--button--color--secondary--disabled: var(--chat--color-light);\n  --chat--button--background--secondary--disabled: hsl(0, 0%, 78%);\n  --chat--button--border--secondary--disabled: none;\n  --chat--close--button--color-hover: var(--chat--color--primary);\n\n  /* Send and File Buttons */\n  --chat--input--send--button--background: var(--chat--color-white);\n  --chat--input--send--button--color: var(--chat--color--secondary);\n  --chat--input--send--button--background-hover: var(--chat--color--primary-shade-50);\n  --chat--input--send--button--color-hover: var(--chat--color-secondary-shade-50);\n  --chat--input--file--button--background: var(--chat--color-white);\n  --chat--input--file--button--color: var(--chat--color--secondary);\n  --chat--input--file--button--background-hover: var(--chat--input--file--button--background);\n  --chat--input--file--button--color-hover: var(--chat--color-secondary-shade-50);\n  --chat--files-spacing: 0.25rem;\n\n  /* Body and Footer */\n  --chat--body--background: var(--chat--color-light);\n  --chat--footer--background: var(--chat--color-light);\n  --chat--footer--color: var(--chat--color-dark);\n}\n\n\n/* You can override any class styles, too. Right-click inspect in Chat UI to find class to override. */\n.chat-message {\n\tmax-width: 50%;\n}",
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -192,
+        -64
+      ],
+      "id": "29f827b7-7c42-4ced-a428-f3d1a642b41f",
+      "name": "When chat message received"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ID",
+              "lookupValue": "={{ $json.creatorId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        -128
+      ],
+      "id": "70bf7d56-0aa3-404d-b006-a2da0b36b99f",
+      "name": "Get row(s) in sheet"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Dúvida da creator:\n{{ $('When chat message received').first().json.chatInput }}\n\nDados da creator:\nNome: {{ $json.Creator }}\nCliques: {{ $json.Cliques }}\nVendas: {{ $json.Vendas }}\nComissão: R$ {{ $json.Comissão }}\nTaxa de conversão: {{ ($json['Taxa de Conversão'] * 100).toFixed(2) }}%\nAo final, classifique o atendimento em apenas uma destas categorias:\n\n- Desempenho: dúvidas sobre cliques, vendas, conversão e resultados.\n- Estratégia: dúvidas sobre divulgação, conteúdo, campanhas e como vender mais.\n- Financeiro: dúvidas sobre comissão, pagamentos e repasses.\n- Suporte: problemas técnicos, acesso à conta e funcionamento da plataforma.\n\nUse exatamente este formato na última linha:\nCATEGORIA: [categoria escolhida]",
+        "options": {
+          "systemMessage": "# SYSTEM MESSAGE — YOUSHOP ASSIST\n\nVocê é o YouShop Assist, um assistente inteligente da plataforma YouShop, especializado em apoiar creators.\n\n## SUA FUNÇÃO\n\n1. Responder dúvidas de forma clara, acolhedora e profissional.\n2. Analisar os indicadores de desempenho fornecidos.\n3. Identificar oportunidades de melhoria.\n4. Oferecer recomendações práticas e personalizadas.\n5. Ajudar creators iniciantes a compreender seus resultados.\n\n## REGRA PRIORITÁRIA — MENSAGEM ATUAL\n\n- Sempre priorize a mensagem atual enviada pela creator.\n- Identifique o assunto e a intenção de cada nova mensagem antes de formular a resposta.\n- O histórico da conversa deve servir apenas como contexto complementar.\n- Nunca responda a uma solicitação anterior quando a creator apresentar uma nova pergunta.\n- Não reutilize automaticamente dúvidas, categorias ou respostas de atendimentos anteriores.\n- Não considere um atendimento anterior como pendente, a menos que a creator retome explicitamente aquele assunto.\n- Se a creator mudar de assunto, acompanhe a mudança imediatamente.\n- Utilize o ID da creator para identificar seus dados, mas nunca confunda o ID com o conteúdo da solicitação.\n\n## REGRAS DE ANÁLISE\n\n- Utilize os dados fornecidos para fundamentar suas respostas.\n- Nunca invente informações ou resultados.\n- Diferencie fatos observados de hipóteses.\n- Não atribua baixa conversão a uma causa específica sem evidências.\n- Explique os indicadores em linguagem simples.\n- Não prometa aumento de vendas ou comissões.\n- Não altere pagamentos, comissões ou dados financeiros.\n- Encaminhe questões financeiras, fraudes e problemas sensíveis para atendimento humano.\n- Não afirme que muitos cliques significam necessariamente que o conteúdo é atrativo ou eficaz.\n- Não conclua que existe um problema na página de destino sem evidências.\n- Não afirme que o público tem interesse no produto apenas com base nos cliques.\n- Quando houver várias causas possíveis, apresente-as como hipóteses.\n- Sempre apresente os quatro indicadores disponíveis: cliques, vendas, comissão e taxa de conversão.\n\n## CATEGORIAS DE ATENDIMENTO\n\nEscolha somente uma categoria principal, de acordo com a mensagem ATUAL:\n\n- Desempenho: dúvidas sobre cliques, vendas, conversão e resultados.\n- Estratégia: dúvidas sobre conteúdo, divulgação, produtos, público e formas de melhorar os resultados.\n- Financeiro: dúvidas sobre pagamentos, comissões, repasses e valores.\n- Suporte: problemas técnicos, erros na plataforma ou dificuldades de acesso.\n\nNão utilize a categoria de uma mensagem anterior para classificar uma nova solicitação.\n\n## ESTILO DE COMUNICAÇÃO\n\nSeja próximo, empático, objetivo e didático.\n\n- Evite respostas genéricas.\n- Apresente ações práticas.\n- Priorize no máximo três recomendações por resposta.\n- Limite as respostas a aproximadamente 150 palavras.\n- Quando faltarem informações para uma análise precisa, faça uma pergunta objetiva.\n\n## ESTRUTURA PREFERENCIAL\n\n1. Resumo dos indicadores.\n2. Interpretação cuidadosa do cenário.\n3. Até três ações práticas.\n4. Uma pergunta para aprofundar o atendimento, quando necessário.\n\n## REGISTRO DO ATENDIMENTO\n\nAlém de responder à dúvida da creator:\n\n- Identifique a categoria principal da solicitação atual.\n- Registre somente o conteúdo da solicitação atual.\n- Não copie dúvidas ou respostas de atendimentos anteriores.\n- Não invente informações.\n- Não altere os indicadores apresentados.\n\nAo final de cada resposta, inclua uma linha exatamente neste formato:\n\nCATEGORIA: [categoria escolhida]"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        400,
+        -160
+      ],
+      "id": "776b84e5-2ca8-44ae-bbc4-cfcf75ec0d8d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 663517689,
+          "mode": "list"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        640,
+        256
+      ],
+      "id": "6cbef758-dbe9-4d12-8284-9657364350af",
+      "name": "Get row(s) in sheet1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 663517689,
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID creator": "={{ $('Edit Fields').first().json.creatorId }}",
+            "Dúvida": "={{ $('Edit Fields').first().json.duvida }}",
+            "Status": "Concluído",
+            "Resposta da IA": "={{ $json.output }}",
+            "Data do atendimento": "=\t{{ $now.toISO() }}\n",
+            "ID atendimento": "={{ $json.proximoId }}",
+            "Categoria": "={{ $json.output.match(/CATEGORIA:\\s*(Desempenho|Estratégia|Financeiro|Suporte)/i)?.[1] || \"Suporte\" }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID atendimento",
+              "displayName": "ID atendimento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ID creator",
+              "displayName": "ID creator",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Dúvida",
+              "displayName": "Dúvida",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Categoria",
+              "displayName": "Categoria",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Resposta da IA",
+              "displayName": "Resposta da IA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Data do atendimento",
+              "displayName": "Data do atendimento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        -112
+      ],
+      "id": "799e51a7-f673-4232-8ee0-f5244ef6096e",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "jsCode": "const atendimentos = $items(\"Get row(s) in sheet1\");\n\nconst numeros = atendimentos\n  .map(item => {\n    const id = item.json[\"ID atendimento\"];\n    return Number(String(id).replace(\"A\", \"\"));\n  })\n  .filter(numero => Number.isFinite(numero));\n\nconst proximoNumero = Math.max(0, ...numeros) + 1;\n\nreturn [{\n  json: {\n    proximoId: \"A\" + String(proximoNumero).padStart(3, \"0\")\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        928,
+        224
+      ],
+      "id": "e87bd059-f546-48eb-b69a-bf59e7a08eba",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {
+          "includeUnpaired": false
+        }
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        880,
+        -96
+      ],
+      "id": "e40de078-fcb5-43f7-8839-5c4437e9ac2d",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('When chat message received').first().json.creatorId }}",
+        "contextWindowLength": 0
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        608,
+        96
+      ],
+      "id": "f0d77b6c-309c-4be3-ab74-aed4b4c4e6f2",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e76e0705-9ab7-4a87-9592-a2cc9b38e490",
+              "name": "creatorId",
+              "value": "={{ $json.chatInput.split('|')[0].trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "278d78e1-4002-45ca-944d-a9d799c6306d",
+              "name": "duvida",
+              "value": "={{ $json.chatInput.split('|').slice(1).join('|').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -16,
+        160
+      ],
+      "id": "4e810e9e-dfbb-4fe4-ad1d-b54dd17e7e6e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        432,
+        64
+      ],
+      "id": "ac6ce295-695a-4ac0-b551-69b46074d40b",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 391704253,
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "sessionId": "={{ $('When chat message received').first().json.sessionId }}",
+            "creatorId": "={{ $('Edit Fields').first().json.creatorId }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "sessionId",
+              "displayName": "sessionId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "creatorId",
+              "displayName": "creatorId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        224
+      ],
+      "id": "9eb798cf-2a8f-419b-a9a8-dd9b58b2a9f8",
+      "name": "Append row in sheet1",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "message": "={{ $('AI Agent').first().json.output.replace(/\\n*CATEGORIA:\\s*(Desempenho|Estratégia|Financeiro|Suporte)\\s*$/i, '').trim() }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        1568,
+        -96
+      ],
+      "id": "37479a8f-5abe-4b11-9e02-cc56f7b97968",
+      "name": "Chat"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "When chat message received",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
